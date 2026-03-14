@@ -1,9 +1,19 @@
 const board = document.querySelector('.board');
 const startButton=document.querySelector('.btn-start');
-const restartButton=document.querySelector('.btn-restart')
+const restartButton=document.querySelector('.btn-restart');
 const modal=document.querySelector('.modal');
 const gameOverModal=document.querySelector('.game-over');
-const startGameModal=document.querySelector('.start-game')
+const startGameModal=document.querySelector('.start-game');
+
+const highScoreElement=document.q uerySelector('#high-score');
+const scoreElement=document.querySelector('#score');
+const timeElement=document.querySelector('#time');
+
+let highScore= JSON.parse(localStorage.getItem('highScore')) || 0;
+let score= 0;
+let time=`00:00`;
+
+highScoreElement.innerText = highScore;
 
 const blockHeight = 30;
 const blockWidth = 30;
@@ -64,7 +74,7 @@ function render() {
         gameOverModal.style.display="flex"
         return;
     }
-      
+      //food consume logic
     if(head.x===food.x && head.y===food.y){
          blocks[`${food.x}-${food.y}`].classList.remove("food");
            food={
@@ -73,6 +83,16 @@ function render() {
 }
  blocks[`${food.x}-${food.y}`].classList.add("food");
  snake.unshift(head);
+
+  score+=10;
+  scoreElement.innerText=score;
+
+  if(score>highScore){
+    highScore=score;
+    localStorage.setItem('highscore',JSON.stringify(highScore));
+  }
+
+
  } 
 
     snake.forEach(segment => {
@@ -94,6 +114,11 @@ intervalId=setInterval(() => { render( )}, 300)
 restartButton.addEventListener('click',restartGame);
 
 function restartGame(){
+     score = 0;
+     time=`00:00`;
+      scoreElement.innerText = score;
+      timeElement.innerText=time;
+      highScoreElement.innerText = highScore;
     clearInterval(intervalId);
         for(let key in blocks){
             blocks[key].classList.remove('fill','food')
