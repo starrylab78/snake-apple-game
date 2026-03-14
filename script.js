@@ -55,6 +55,7 @@ for (let row = 0; row < rows; row++) {
     }
 }
 }
+board();
 
 function movement(){
     if (direction === 'left') {
@@ -78,14 +79,29 @@ function gameOver(){
         gameOverModal.style.display="flex"
 }
 
+
+function startTimer(){
+    timerIntervalId=setInterval(()=>{
+    let [min,sec]=time.split(":").map(Number)
+    if(sec===59){
+        min+=1;
+        sec=0;
+    }else{
+        sec+=1;
+    }
+    time = `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+    timeElement.innerText=time;
+},1000)
+}
+
 function render() {
      let head = null;
 
      blocks[`${food.x}-${food.y}`].classList.add('food');
-     
+     movement();
     
     if(head.x<0 || head.x>=rows || head.y<0 || head.y>=cols){
-       
+       gameOver();
         return;
     }
 
@@ -135,41 +151,17 @@ function render() {
 startButton.addEventListener('click',()=>{
      modal.style.display="none";
 intervalId=setInterval(() => { render( )}, 300)
-timerIntervalId=setInterval(()=>{
-    let [min,sec]=time.split(":").map(Number)
-    if(sec===59){
-        min+=1;
-        sec=0;
-    }else{
-        sec+=1;
-    }
-    time = `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-    timeElement.innerText=time;
-},1000)
+startTimer();
 })
 
 
 restartButton.addEventListener('click',restartGame);
 
 function restartGame(){
-    clearInterval(timerIntervalId);
-  time=`00:00`
-timerIntervalId=setInterval(()=>{
-    let [min,sec]=time.split(":").map(Number)
-
-    if(sec===59){
-        min+=1;
-        sec=0;
-    }else{
-        sec+=1;
-    }
-
-    time = `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-    timeElement.innerText=time;
-
-},1000);
+ time=`00:00`
+ startTimer();
      score = 0;
-    timeElement.innerText=time;
+   
       scoreElement.innerText = score;
       timeElement.innerText=time;
       highScoreElement.innerText = highScore;
