@@ -56,13 +56,7 @@ for (let row = 0; row < rows; row++) {
 }
 }
 
-
-
-function render() {
-     let head = null;
-
-     blocks[`${food.x}-${food.y}`].classList.add('food');
-     
+function movement(){
     if (direction === 'left') {
         head = { x: snake[0].x, y: snake[0].y - 1 }
     }else if(direction==='right'){
@@ -74,6 +68,14 @@ function render() {
          head = { x: snake[0].x-1, y: snake[0].y }
     }
 
+}
+
+function render() {
+     let head = null;
+
+     blocks[`${food.x}-${food.y}`].classList.add('food');
+     
+    
     if(head.x<0 || head.x>=rows || head.y<0 || head.y>=cols){
         clearInterval(intervalId);
         clearInterval(timerIntervalId)
