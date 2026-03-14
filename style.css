@@ -101,6 +101,7 @@ section .infos{
     height: 30px; */
     font-size: 7px;
     border: 1px solid var(--border-primary-color);
+    border-radius: var(--border-radius-sm);
 } 
 
 .fill{

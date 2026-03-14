@@ -5,7 +5,7 @@ const modal=document.querySelector('.modal');
 const gameOverModal=document.querySelector('.game-over');
 const startGameModal=document.querySelector('.start-game');
 
-const highScoreElement=document.q uerySelector('#high-score');
+const highScoreElement=document.querySelector('#high-score');
 const scoreElement=document.querySelector('#score');
 const timeElement=document.querySelector('#time');
 
@@ -21,6 +21,7 @@ const blockWidth = 30;
 const cols = Math.floor(board.clientWidth / blockWidth);
 const rows = Math.floor(board.clientHeight / blockHeight);
 let intervalId=null;
+let timerIntervalId=null;
 
 let food={  
     x:Math.floor(Math.random()*rows),
@@ -74,6 +75,17 @@ function render() {
         gameOverModal.style.display="flex"
         return;
     }
+
+
+    for(let segment of snake){
+    if(head.x === segment.x && head.y === segment.y){
+        clearInterval(intervalId);
+        modal.style.display="flex";
+        startGameModal.style.display="none";
+        gameOverModal.style.display="flex";
+        return;
+    }
+}
       //food consume logic
     if(head.x===food.x && head.y===food.y){
          blocks[`${food.x}-${food.y}`].classList.remove("food");
@@ -89,7 +101,7 @@ function render() {
 
   if(score>highScore){
     highScore=score;
-    localStorage.setItem('highscore',JSON.stringify(highScore));
+    localStorage.setItem('highScore',JSON.stringify(highScore));
   }
 
 
@@ -109,13 +121,41 @@ function render() {
 startButton.addEventListener('click',()=>{
      modal.style.display="none";
 intervalId=setInterval(() => { render( )}, 300)
+timerIntervalId=setInterval(()=>{
+    let [min,sec]=time.split(":").map(Number)
+    if(sec===59){
+        min+=1;
+        sec=0;
+    }else{
+        sec+=1;
+    }
+    time = `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+    timeElement.innerText=time;
+},1000)
 })
+
 
 restartButton.addEventListener('click',restartGame);
 
 function restartGame(){
+    clearInterval(timerIntervalId);
+  time=`00:00`
+timerIntervalId=setInterval(()=>{
+    let [min,sec]=time.split(":").map(Number)
+
+    if(sec===59){
+        min+=1;
+        sec=0;
+    }else{
+        sec+=1;
+    }
+
+    time = `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+    timeElement.innerText=time;
+
+},1000);
      score = 0;
-     time=`00:00`;
+    timeElement.innerText=time;
       scoreElement.innerText = score;
       timeElement.innerText=time;
       highScoreElement.innerText = highScore;
@@ -134,6 +174,7 @@ direction="right";
 intervalId=setInterval(() => { render( )}, 300)
 
 }
+
 
 
 addEventListener("keydown", (event)=>{
