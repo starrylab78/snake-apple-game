@@ -1,4 +1,10 @@
 const board = document.querySelector('.board');
+const startButton=document.querySelector('.btn-start');
+const restartButton=document.querySelector('.btn-restart')
+const modal=document.querySelector('.modal');
+const gameOverModal=document.querySelector('.game-over');
+const startGameModal=document.querySelector('.start-game')
+
 const blockHeight = 30;
 const blockWidth = 30;
 
@@ -6,14 +12,14 @@ const cols = Math.floor(board.clientWidth / blockWidth);
 const rows = Math.floor(board.clientHeight / blockHeight);
 let intervalId=null;
 
-let food={
+let food={  
     x:Math.floor(Math.random()*rows),
     y:Math.floor(Math.random()*cols)
 }
 
 
 const blocks = [];
-const snake = [{
+let snake = [{
     x: 1, y: 3
 }
 // {
@@ -52,8 +58,10 @@ function render() {
     }
 
     if(head.x<0 || head.x>=rows || head.y<0 || head.y>=cols){
-        alert("Game Over");
         clearInterval(intervalId);
+        modal.style.display="flex";
+        startGameModal.style.display="none";
+        gameOverModal.style.display="flex"
         return;
     }
       
@@ -77,12 +85,30 @@ function render() {
     })
 }
 
-
-intervalId=setInterval(() => {
-    render();
-
-}, 400)
  
+startButton.addEventListener('click',()=>{
+     modal.style.display="none";
+intervalId=setInterval(() => { render( )}, 300)
+})
+
+restartButton.addEventListener('click',restartGame);
+
+function restartGame(){
+    clearInterval(intervalId);
+        for(let key in blocks){
+            blocks[key].classList.remove('fill','food')
+        }
+    
+  modal.style.display="none";
+  snake=[{x:1,y:3}];
+  food={  
+    x:Math.floor(Math.random()*rows),
+    y:Math.floor(Math.random()*cols)
+}
+direction="right";
+intervalId=setInterval(() => { render( )}, 300)
+
+}
 
 
 addEventListener("keydown", (event)=>{
