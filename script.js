@@ -43,6 +43,7 @@ let snake = [{
 
 let direction="right" ;
 
+function board(){
 for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
         const block = document.createElement('div');
@@ -51,6 +52,9 @@ for (let row = 0; row < rows; row++) {
         blocks[`${row}-${col}`] = block;
     }
 }
+}
+
+
 
 function render() {
      let head = null;
