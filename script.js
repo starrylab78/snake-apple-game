@@ -70,6 +70,7 @@ function render() {
 
     if(head.x<0 || head.x>=rows || head.y<0 || head.y>=cols){
         clearInterval(intervalId);
+        clearInterval(timerIntervalId)
         modal.style.display="flex";
         startGameModal.style.display="none";
         gameOverModal.style.display="flex"
@@ -80,6 +81,7 @@ function render() {
     for(let segment of snake){
     if(head.x === segment.x && head.y === segment.y){
         clearInterval(intervalId);
+        clearInterval(timerIntervalId);
         modal.style.display="flex";
         startGameModal.style.display="none";
         gameOverModal.style.display="flex";
