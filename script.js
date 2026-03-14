@@ -13,6 +13,8 @@ let highScore = JSON.parse(localStorage.getItem('highScore')) || 0;
 let score = 0;
 let time = "00:00";
 
+let isPaused = false;
+
 highScoreElement.innerText = highScore;
 
 const blockHeight = 30;
@@ -28,23 +30,22 @@ let gameSpeed = 300;
 const blocks = [];
 
 let snake = [{ x: 1, y: 3 }];
-
 let direction = "right";
 
 let food = generateFood();
 
 
-// ---------- FOOD GENERATOR ----------
+/* ---------------- FOOD GENERATION ---------------- */
 
 function generateFood(){
 
 let newFood;
 
 do{
-    newFood = {
-        x: Math.floor(Math.random()*rows),
-        y: Math.floor(Math.random()*cols)
-    };
+newFood = {
+x: Math.floor(Math.random()*rows),
+y: Math.floor(Math.random()*cols)
+};
 } while (snake.some(segment => segment.x === newFood.x && segment.y === newFood.y));
 
 return newFood;
@@ -52,7 +53,7 @@ return newFood;
 }
 
 
-// ---------- CREATE BOARD ----------
+/* ---------------- CREATE BOARD ---------------- */
 
 function createBoard(){
 
@@ -72,10 +73,12 @@ blocks[`${row}-${col}`] = block;
 }
 
 createBoard();
+
+/* show snake immediately */
 blocks[`${snake[0].x}-${snake[0].y}`].classList.add("fill");
 
 
-// ---------- SNAKE MOVEMENT ----------
+/* ---------------- MOVEMENT ---------------- */
 
 function movement(){
 
@@ -98,7 +101,7 @@ return {x: snake[0].x + 1 , y: snake[0].y};
 }
 
 
-// ---------- GAME OVER ----------
+/* ---------------- GAME OVER ---------------- */
 
 function gameOver(){
 
@@ -112,7 +115,7 @@ gameOverModal.style.display="flex";
 }
 
 
-// ---------- TIMER ----------
+/* ---------------- TIMER ---------------- */
 
 function startTimer(){
 
@@ -121,10 +124,10 @@ timerIntervalId = setInterval(()=>{
 let [min,sec] = time.split(":").map(Number);
 
 if(sec===59){
-min+=1;
+min++;
 sec=0;
 }else{
-sec+=1;
+sec++;
 }
 
 time = `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
@@ -136,23 +139,25 @@ timeElement.innerText = time;
 }
 
 
-// ---------- GAME LOOP ----------
+/* ---------------- GAME LOOP ---------------- */
 
 function render(){
 
 let head = movement();
 
+/* draw food safely */
+document.querySelectorAll('.food').forEach(f=>f.classList.remove('food'));
 blocks[`${food.x}-${food.y}`].classList.add('food');
 
 
-// wall collision
+/* wall collision */
 if(head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols){
 gameOver();
 return;
 }
 
 
-// self collision
+/* self collision */
 for(let segment of snake){
 if(head.x === segment.x && head.y === segment.y){
 gameOver();
@@ -161,50 +166,56 @@ return;
 }
 
 
-// remove snake from board
+/* remove snake from board */
 snake.forEach(segment=>{
-blocks[`${segment.x}-${segment.y}`].classList.remove('fill');
+blocks[`${segment.x}-${segment.y}`].classList.remove('fill','head');
 });
 
 
-// add new head
+/* add new head */
 snake.unshift(head);
 
-
-// food logic
 if(head.x === food.x && head.y === food.y){
 
-blocks[`${food.x}-${food.y}`].classList.remove('food');
-
 food = generateFood();
-if(gameSpeed > 80){
-    gameSpeed -= 10;
-    clearInterval(intervalId);
-    intervalId = setInterval(render, gameSpeed);
-}
 
 score += 10;
 scoreElement.innerText = score;
 
+/* increase speed */
+if(gameSpeed > 80){
+gameSpeed -= 10;
+clearInterval(intervalId);
+intervalId = setInterval(render,gameSpeed);
+}
+
 if(score > highScore){
 highScore = score;
-localStorage.setItem('highScore', JSON.stringify(highScore));
+localStorage.setItem('highScore',JSON.stringify(highScore));
 }
+
+/* DO NOT remove tail → snake grows */
 
 }else{
+
+/* normal movement */
 snake.pop();
+
 }
 
 
-// draw snake
+/* draw snake */
 snake.forEach(segment=>{
 blocks[`${segment.x}-${segment.y}`].classList.add('fill');
 });
 
+/* head color */
+blocks[`${snake[0].x}-${snake[0].y}`].classList.add('head');
+
 }
 
 
-// ---------- START BUTTON ----------
+/* ---------------- START BUTTON ---------------- */
 
 startButton.addEventListener("click",()=>{
 
@@ -217,44 +228,58 @@ startTimer();
 });
 
 
-// ---------- RESTART ----------
+/* ---------------- RESTART ---------------- */
 
 restartButton.addEventListener("click",restartGame);
 
 function restartGame(){
 
-clearInterval(timerIntervalId);
 clearInterval(intervalId);
+clearInterval(timerIntervalId);
 
-time="00:00";
-score=0;
+score = 0;
+time = "00:00";
+gameSpeed = 300;
 
 scoreElement.innerText = score;
 timeElement.innerText = time;
 highScoreElement.innerText = highScore;
 
 for(let key in blocks){
-blocks[key].classList.remove('fill','food');
+blocks[key].classList.remove('fill','food','head');
 }
 
 snake=[{x:1,y:3}];
-
 food = generateFood();
-
 direction="right";
+
+blocks[`${snake[0].x}-${snake[0].y}`].classList.add("fill");
 
 modal.style.display="none";
 
-intervalId = setInterval(render,300);
-
+intervalId = setInterval(render,gameSpeed);
 startTimer();
 
 }
 
 
-// ---------- CONTROLS ----------
+/* ---------------- CONTROLS ---------------- */
 
 addEventListener("keydown",(event)=>{
+
+if(event.key==="p" || event.key==="P"){
+
+if(isPaused){
+intervalId = setInterval(render,gameSpeed);
+startTimer();
+isPaused=false;
+}else{
+clearInterval(intervalId);
+clearInterval(timerIntervalId);
+isPaused=true;
+}
+
+}
 
 if(event.key==="ArrowUp" && direction!=="down"){
 direction="up";

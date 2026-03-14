@@ -1,23 +1,22 @@
 # Snake Game (JavaScript)
 
-A classic Snake game built using vanilla JavaScript, HTML, and CSS.
+A classic Snake game built using HTML, CSS, and Vanilla JavaScript.
 
 ## Features
-- Grid-based board
 - Snake movement using arrow keys
-- Food spawning
+- Dynamic speed increase
+- Food spawning system
 - Score tracking
-- High score stored using localStorage
-- Timer
-- Wall collision detection
-- Self collision detection
+- High score stored with localStorage
+- Game timer
+- Collision detection
 - Restart functionality
 
-## Technologies Used
+## Technologies
 - HTML
 - CSS
 - JavaScript (DOM Manipulation)
 
 ## How to Run
 1. Clone the repository
-2. Open index.html in a browser
+2. Open index.html in your browser

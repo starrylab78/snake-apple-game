@@ -103,9 +103,12 @@ section .infos{
     border: 1px solid var(--border-primary-color);
     border-radius: var(--border-radius-sm);
 } 
-
 .fill{
 background-color: var(--bg-fill-color);
+}
+.fill.head{
+background-color:#4ade80;
+box-shadow:0 0 6px #4ade80;
 }
 
 .food{
@@ -146,3 +149,4 @@ to{
 transform: scale(1.1);
 }
 }
+
