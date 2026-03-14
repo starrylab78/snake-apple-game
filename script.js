@@ -23,9 +23,11 @@ const rows = Math.floor(board.clientHeight / blockHeight);
 let intervalId=null;
 let timerIntervalId=null;
 
-let food={  
+function food(){
+    let food={  
     x:Math.floor(Math.random()*rows),
     y:Math.floor(Math.random()*cols)
+}
 }
 
 
