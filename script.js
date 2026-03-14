@@ -15,13 +15,14 @@ let food={
 const blocks = [];
 const snake = [{
     x: 1, y: 3
-},
-{
-    x: 1, y: 4
-},
-{
-    x: 1, y: 5
-}]
+}
+// {
+//     x: 1, y: 4
+// },
+// {
+//     x: 1, y: 5
+// }\
+]
 
 let direction="right" ;
 
@@ -38,6 +39,7 @@ function render() {
      let head = null;
 
      blocks[`${food.x}-${food.y}`].classList.add('food');
+     
     if (direction === 'left') {
         head = { x: snake[0].x, y: snake[0].y - 1 }
     }else if(direction==='right'){
@@ -50,11 +52,20 @@ function render() {
     }
 
     if(head.x<0 || head.x>=rows || head.y<0 || head.y>=cols){
-        alert("Gmae Over");
+        alert("Game Over");
         clearInterval(intervalId);
+        return;
     }
       
-  
+    if(head.x===food.x && head.y===food.y){
+         blocks[`${food.x}-${food.y}`].classList.remove("food");
+           food={
+    x:Math.floor(Math.random()*rows),
+    y:Math.floor(Math.random()*cols)
+}
+ blocks[`${food.x}-${food.y}`].classList.add("food");
+ snake.unshift(head);
+ } 
 
     snake.forEach(segment => {
         blocks[`${segment.x}-${segment.y}`].classList.remove('fill');
