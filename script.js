@@ -153,7 +153,7 @@ blocks[`${food.x}-${food.y}`].classList.add('food');
 /* wall collision */
 if(head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols){
 gameOver();
-return;
+return; 
 }
 
 
