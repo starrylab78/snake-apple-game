@@ -22,13 +22,16 @@ const cols = Math.floor(board.clientWidth / blockWidth);
 const rows = Math.floor(board.clientHeight / blockHeight);
 let intervalId=null;
 let timerIntervalId=null;
+let food=generateFood();
 
-function food(){
-    let food={  
+
+function generateFood(){
+   return{  
     x:Math.floor(Math.random()*rows),
     y:Math.floor(Math.random()*cols)
 }
 }
+
 
 
 const blocks = [];
@@ -45,7 +48,7 @@ let snake = [{
 
 let direction="right" ;
 
-function board(){
+function createBoard(){
 for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
         const block = document.createElement('div');
@@ -55,18 +58,18 @@ for (let row = 0; row < rows; row++) {
     }
 }
 }
-board();
+createBoard();
 
 function movement(){
     if (direction === 'left') {
-        head = { x: snake[0].x, y: snake[0].y - 1 }
+      return { x: snake[0].x, y: snake[0].y - 1 };
     }else if(direction==='right'){
-         head = { x: snake[0].x, y: snake[0].y + 1 }
+         return { x: snake[0].x, y: snake[0].y + 1 };
     }else if(direction==='down'){
-         head = { x: snake[0].x+1, y: snake[0].y }
+        return { x: snake[0].x+1, y: snake[0].y };
     }
     else if(direction==='up'){
-         head = { x: snake[0].x-1, y: snake[0].y }
+        return { x: snake[0].x-1, y: snake[0].y };
     }
 
 }
@@ -95,10 +98,10 @@ function startTimer(){
 }
 
 function render() {
-     let head = null;
+     let head = movement();
 
      blocks[`${food.x}-${food.y}`].classList.add('food');
-     movement();
+    
     
     if(head.x<0 || head.x>=rows || head.y<0 || head.y>=cols){
        gameOver();
@@ -108,11 +111,7 @@ function render() {
 
     for(let segment of snake){
     if(head.x === segment.x && head.y === segment.y){
-        clearInterval(intervalId);
-        clearInterval(timerIntervalId);
-        modal.style.display="flex";
-        startGameModal.style.display="none";
-        gameOverModal.style.display="flex";
+       gameOver();
         return;
     }
 }
@@ -158,6 +157,7 @@ startTimer();
 restartButton.addEventListener('click',restartGame);
 
 function restartGame(){
+    clearInterval(timerIntervalId);
  time=`00:00`
  startTimer();
      score = 0;
@@ -172,10 +172,7 @@ function restartGame(){
     
   modal.style.display="none";
   snake=[{x:1,y:3}];
-  food={  
-    x:Math.floor(Math.random()*rows),
-    y:Math.floor(Math.random()*cols)
-}
+  food=generateFood();
 direction="right";
 intervalId=setInterval(() => { render( )}, 300)
 
