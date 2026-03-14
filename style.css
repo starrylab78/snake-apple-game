@@ -111,6 +111,11 @@ background-color: var(--bg-fill-color);
 .food{
     background-color: var(--bg-food-color);
 }
+.food{
+background-color: var(--bg-food-color);
+animation: pulse 0.8s infinite alternate;
+}
+
 .modal{
     height: 100vh;
     width: 100vw;
@@ -131,4 +136,13 @@ background-color: var(--bg-fill-color);
 }
 .modal .game-over{
     display: none;
+}
+
+@keyframes pulse{
+from{
+transform: scale(0.8);
+}
+to{
+transform: scale(1.1);
+}
 }
